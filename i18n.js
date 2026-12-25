@@ -1,0 +1,53 @@
+export const I18N = {
+ko: {
+  appName: "아키 빌드 엔진", tagline: "덩어리를 쌓고, 해를 옮기고, 대지 사진에 앉히기", undo: "되돌리기", apiKey: "API 키",
+  mModel: "모델", mPhoto: "대지 사진", sReal: "사실", sClay: "백색 모형", sBlue: "청사진", sInk: "잉크 담채", cBird: "조감", cEye: "눈높이", cTop: "배치도",
+  month: "월", hour: "시각", sweep: "하루 보기", sunAlt: (a, z) => (a > 0 ? `고도 ${a}° 방위 ${z}°` : "해가 진 뒤"),
+  st: ["건축면적", "연면적", "건폐율", "용적률", "최고 높이", "블록"], stOut: "대지 밖으로 나간 부분이 있어요",
+  tMass: "매싱", tSite: "대지", tAi: "AI 설계", tOut: "렌더", addBox: "+ 상자", addEll: "+ ㄱ자", addRound: "+ 원통", presetT: "예시 매싱",
+  pre: { library: "동네 도서관", house: "마당 집", office: "계단형 오피스", village: "작업실 마을" },
+  shape: { box: "상자", ell: "ㄱ자", round: "원통" }, f: { x: "동서 위치", z: "남북 위치", w: "너비", d: "깊이", base: "시작 높이", floors: "층수", fh: "층고", rot: "회전", facade: "입면", roof: "지붕", tone: "색" },
+  facades: { curtain: "커튼월", grid: "콘크리트 격자", brick: "벽돌", louver: "목재 루버", concrete: "노출 콘크리트" }, roofs: { flat: "평지붕", green: "옥상 정원", gable: "박공", shed: "외쪽 경사" },
+  dup: "복제", stack: "위에 쌓기", del: "삭제", pickHint: "블록을 누르면 여기서 크기와 입면을 바꿀 수 있어요. 끌면 움직이고, 위쪽 화살표를 끌면 층수가 바뀝니다.",
+  siteT: "대지와 한도", sf: { w: "대지 너비", d: "대지 깊이", bcr: "건폐율 한도", far: "용적률 한도", lat: "위도" }, ctx: "이웃 건물 보이기",
+  photoT: "대지 사진 맞추기", photoB: "사진을 불러온 뒤 지평선과 렌즈부터 맞추면 건물이 땅에 앉습니다. 사진은 브라우저 안에서만 처리됩니다.", photoBtn: "사진 고르기", photoDemo: "예시 대지 그림",
+  mf: { horizon: "지평선", lens: "렌즈(mm)", eye: "눈높이(m)", dist: "거리(m)", shift: "좌우(m)", yaw: "방향(°)" },
+  maskT: "앞가림 칠하기", maskB: "나무나 가로등처럼 건물 앞에 와야 할 부분을 사진 위에 칠하세요.", maskOff: "끄기", maskOn: "칠하기", maskErase: "지우기", maskClear: "모두 지우기", maskSize: "붓 크기", maskNeed: "먼저 ‘대지 사진’으로 바꿔 주세요",
+  aiT: "말로 매싱 만들기", aiB: "용도와 분위기를 적으면 Gemini가 블록 배치, 입면, 해 시각을 JSON으로 제안합니다. 대지 사진이 있으면 함께 보냅니다.", aiPh: "예: 나무 루버가 있는 2층 동네 도서관, 옥상 정원", aiBtn: "매싱 제안 받기", chips: ["나무 루버 동네 도서관", "박공지붕 마당 집", "계단처럼 물러나는 오피스"],
+  aiWait: "매싱을 구상하는 중…", demoTag: "사전 준비된 예시입니다. 실시간 AI 생성이 아닙니다.", demoOnly: "데모에서는 아래 예시 세 가지만 볼 수 있어요. 자유롭게 만들려면 API 키를 넣어 주세요.", aiDone: (n) => `블록 ${n}개를 배치했어요.`,
+  critT: "매싱 검토", critB: "지금 화면과 면적 수치를 보내 비례, 채광, 입구 쪽 의견을 받습니다.", critBtn: "의견 받기", critWait: "화면을 살펴보는 중…",
+  rT: "고해상도 렌더", rB: "빛을 조금씩 옮겨 여러 번 그린 뒤 평균을 냅니다. 횟수가 많을수록 그림자가 부드러워요.", rSize: "크기", rQ: "횟수", rBtn: "렌더해서 저장", rWait: (p) => `렌더 중 ${p}%`, gT: "이미지 모델로 마감", gB: "지금 화면을 gemini-nano-banana-3에 보내 재료와 조경을 입힙니다. 결과는 매번 다르고, 형태가 조금 바뀔 수 있어요.", gPh: "예: 비 갠 저녁, 젖은 포장, 따뜻한 실내 조명", gBtn: "이미지로 마감하기", gWait: "이미지 모델이 그리는 중…", gDemo: "이미지 모델은 API 키가 있을 때만 쓸 수 있어요.",
+  fT: "파일", fSave: "프로젝트 저장", fOpen: "프로젝트 열기", dl: "이미지 저장", close: "닫기", saved2: "파일을 저장했어요", bad: "파일을 읽지 못했어요",
+  foot: "API 키와 작업은 이 브라우저에만 저장됩니다. 면적과 일조는 검토용 근사값이며 법규 판단이 아닙니다.",
+  keyT: "Gemini API 키", keyB: "Google AI Studio(aistudio.google.com)의 Get API key에서 발급합니다. 키가 없어도 매싱·사진 합성·렌더·저장은 모두 됩니다.", model: "모델", mNeon: "gemini-4-neon (기본, 빠름)", mCarbon: "gemini-4-carbon (최고 성능)", mHelium: "gemini-helium (가벼움)", mCustom: "직접 입력", cancel: "취소", save: "저장", saved: "저장했어요", needKey: "API 키를 넣거나 주소 뒤에 ?demo를 붙여 예시를 보세요", webgl: "이 브라우저에서 WebGL을 쓸 수 없어 3D 화면을 열지 못했습니다.",
+},
+en: {
+  appName: "Arch Build Engine", tagline: "Stack masses, move the sun, set them in your site photo", undo: "Undo", apiKey: "API key",
+  mModel: "Model", mPhoto: "Site photo", sReal: "Realistic", sClay: "White model", sBlue: "Blueprint", sInk: "Ink & wash", cBird: "Bird's eye", cEye: "Eye level", cTop: "Plan",
+  month: "Month", hour: "Time", sweep: "Play a day", sunAlt: (a, z) => (a > 0 ? `Alt ${a}° Az ${z}°` : "After sunset"),
+  st: ["Footprint", "Floor area", "Coverage", "FAR", "Height", "Blocks"], stOut: "Part of the building is outside the site",
+  tMass: "Massing", tSite: "Site", tAi: "AI design", tOut: "Render", addBox: "+ Box", addEll: "+ L-shape", addRound: "+ Round", presetT: "Example massings",
+  pre: { library: "Local library", house: "Courtyard house", office: "Stepped office", village: "Studio village" },
+  shape: { box: "Box", ell: "L-shape", round: "Round" }, f: { x: "East–west", z: "North–south", w: "Width", d: "Depth", base: "Base height", floors: "Floors", fh: "Floor height", rot: "Rotation", facade: "Facade", roof: "Roof", tone: "Colour" },
+  facades: { curtain: "Curtain wall", grid: "Concrete grid", brick: "Brick", louver: "Timber louvres", concrete: "Fair-faced concrete" }, roofs: { flat: "Flat", green: "Roof garden", gable: "Gable", shed: "Mono-pitch" },
+  dup: "Duplicate", stack: "Stack on top", del: "Delete", pickHint: "Click a block to edit its size and facade here. Drag it to move, or drag the arrow above it to change floors.",
+  siteT: "Site & limits", sf: { w: "Site width", d: "Site depth", bcr: "Max coverage", far: "Max FAR", lat: "Latitude" }, ctx: "Show neighbours",
+  photoT: "Match a site photo", photoB: "Load a photo, then set the horizon and lens first and the building will sit on the ground. The photo stays in your browser.", photoBtn: "Choose photo", photoDemo: "Example site painting",
+  mf: { horizon: "Horizon", lens: "Lens (mm)", eye: "Eye height (m)", dist: "Distance (m)", shift: "Left–right (m)", yaw: "Angle (°)" },
+  maskT: "Paint the foreground", maskB: "Paint over trees or lamps that should appear in front of the building.", maskOff: "Off", maskOn: "Paint", maskErase: "Erase", maskClear: "Clear all", maskSize: "Brush size", maskNeed: "Switch to ‘Site photo’ first",
+  aiT: "Describe a massing", aiB: "Write the use and mood. Gemini proposes blocks, facades and time of day as JSON. If you loaded a site photo, it is sent too.", aiPh: "e.g. a two-storey library with timber louvres and a roof garden", aiBtn: "Propose massing", chips: ["Timber-louvre library", "Gabled courtyard house", "Stepped office"],
+  aiWait: "Sketching a massing…", demoTag: "This is a pre-made example, not live AI output.", demoOnly: "The demo only includes the three examples below. Add an API key to make your own.", aiDone: (n) => `Placed ${n} blocks.`,
+  critT: "Massing review", critB: "Sends the current view and area figures for notes on proportion, daylight and entry.", critBtn: "Get notes", critWait: "Looking at the view…",
+  rT: "High-resolution render", rB: "Draws the scene many times with the light slightly moved, then averages. More passes mean softer shadows.", rSize: "Size", rQ: "Passes", rBtn: "Render and save", rWait: (p) => `Rendering ${p}%`, gT: "Finish with the image model", gB: "Sends this view to gemini-nano-banana-3 to add materials and planting. Results vary and the form may shift slightly.", gPh: "e.g. evening after rain, wet paving, warm interior light", gBtn: "Finish as image", gWait: "The image model is drawing…", gDemo: "The image model needs an API key.",
+  fT: "Files", fSave: "Save project", fOpen: "Open project", dl: "Save image", close: "Close", saved2: "File saved", bad: "Couldn't read that file",
+  foot: "Your API key and work stay in this browser. Areas and sun angles are approximations for study, not code compliance.",
+  keyT: "Gemini API key", keyB: "Create one at Google AI Studio (aistudio.google.com) under Get API key. Massing, photo matching, rendering and saving all work without a key.", model: "Model", mNeon: "gemini-4-neon (default, fast)", mCarbon: "gemini-4-carbon (most capable)", mHelium: "gemini-helium (light)", mCustom: "Custom", cancel: "Cancel", save: "Save", saved: "Saved", needKey: "Add an API key, or open ?demo to see examples", webgl: "WebGL is unavailable in this browser, so the 3D view can't open.",
+},
+};
+/* 데모 전용: 미리 써 둔 설명(실시간 AI 결과 아님). 블록은 model.js PLANS와 같은 형식 */
+export const DEMO_TEXT = {
+  ko: { library: ["나무 그늘 도서관", "긴 열람동을 남쪽으로 열고, 닫힌 서고를 서쪽 해를 막는 벽으로 세웠습니다. 둥근 이야기방은 길에서 가장 먼저 보이는 입구 표지입니다.", ["열람동의 루버가 오후 햇빛을 잘게 나눕니다.", "서고를 4층으로 올려 길 건너에서도 도서관을 알아볼 수 있습니다.", "이야기방과 열람동 사이가 작은 앞마당이 됩니다."]], house: ["마당을 안은 집", "박공지붕 침실채와 낮은 거실채를 ㄱ자로 벌려 남쪽 마당을 감쌌습니다. 작업실은 북쪽 뒤에 두어 소리를 떼어 놓았습니다.", ["거실채 옥상은 2층에서 나가는 정원입니다.", "벽돌과 짙은 금속으로 두 채의 성격을 나눴습니다.", "늦은 오후 해가 마당 깊숙이 들어옵니다."]], office: ["계단 정원 오피스", "2층 저층부로 길의 높이를 맞추고, 위로 갈수록 뒤로 물러나 두 번의 옥상 정원을 만듭니다.", ["저층부 격자가 보행자 눈높이의 비례를 잡습니다.", "고층부만 커튼월로 바꿔 덩어리가 가벼워 보입니다.", "물러난 자리마다 직원이 나갈 수 있는 정원이 생깁니다."]] },
+  en: { library: ["Library in the shade", "The long reading hall opens south while the closed stacks stand as a wall against the low western sun. The round story room marks the entrance from the street.", ["Louvres break up the afternoon light in the reading hall.", "Four-storey stacks make the library visible across the road.", "The gap between story room and hall becomes a small forecourt."]], house: ["House around a yard", "A gabled bedroom wing and a low living wing open like an L around the south yard. The studio sits behind, away from the noise.", ["The living wing's roof is a garden reached from upstairs.", "Brick and dark metal give the two wings separate characters.", "Late sun reaches deep into the yard."]], office: ["Stepped garden office", "A two-storey base matches the street, then the building steps back twice to make roof gardens.", ["The base grid sets the scale at eye level.", "Switching only the tower to curtain wall lightens the mass.", "Each setback becomes a garden staff can use."]] },
+};
+export const demoPick = (s) => (/도서관|루버|library|louv/i.test(s) ? "library" : /집|마당|박공|house|gabl|court/i.test(s) ? "house" : /오피스|계단|사무|office|step/i.test(s) ? "office" : null);
+export const DEMO_CRIT = { ko: ["높이가 다른 덩어리를 나란히 두어 입구 쪽으로 시선이 모입니다. 이번 화면에서 먼저 볼 것은 세 가지입니다.", ["가장 높은 블록을 반 칸 뒤로 물리면 길에서 받는 압박이 줄어듭니다.", "남쪽 입면의 유리 비율이 높다면 처마나 루버로 여름 해를 가려 보세요.", "입구 앞 포장을 조금 넓히면 사람이 모일 자리가 생깁니다."]], en: ["Placing masses of different heights side by side draws the eye to the entrance. Three things to look at first:", ["Push the tallest block back half a bay to ease the pressure on the street.", "If the south facade is mostly glass, try eaves or louvres against summer sun.", "Widen the paving at the entrance to give people a place to gather."]] };

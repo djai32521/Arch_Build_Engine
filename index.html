@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아키 빌드 엔진 — 3D 매싱과 대지 사진으로 건축 렌더 만들기 (무료 웹앱)</title>
+<meta name="description" content="브라우저에서 건물 덩어리를 끌어 배치하고, 층수와 입면을 바꾸고, 태양 각도를 조절해 부드러운 그림자의 건축 렌더를 만드세요. 대지 사진에 원근을 맞춰 합성하고, 건폐율·용적률을 바로 확인하고, PNG·GLB로 저장합니다. Gemini로 매싱 설계와 이미지 렌더도 가능합니다.">
+<meta name="keywords" content="건축 매싱, 건축 렌더링, 3D 매스 스터디, 용적률 계산, 건폐율, 일조, 대지 사진 합성, Three.js, Google AI Studio, Gemini API, architectural massing">
+<link rel="canonical" href="https://djai32521.github.io/Arch_Build_Engine/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="아키 빌드 엔진 — 덩어리를 쌓으면 건축 렌더가 된다">
+<meta property="og:description" content="매싱, 태양, 대지 사진 합성, 네 가지 렌더 스타일. 브라우저에서 바로.">
+<meta property="og:url" content="https://djai32521.github.io/Arch_Build_Engine/">
+<meta property="og:image" content="https://djai32521.github.io/Arch_Build_Engine/og.png">
+<meta name="theme-color" content="#eef0f0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"아키 빌드 엔진 (Arch Build Engine)","url":"https://djai32521.github.io/Arch_Build_Engine/","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":["ko","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"3D 매싱, 태양 그림자, 대지 사진 합성, 건축 렌더 저장, Gemini 매싱 설계"}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b data-i="appName"></b><small data-i="tagline"></small></div>
+  <div class="tools"><button id="undoBtn" data-i="undo"></button><button id="muteBtn" aria-label="sound">🔇</button><button id="langBtn">EN</button><button id="keyBtn" data-i="apiKey"></button></div>
+</header>
+<main class="layout">
+  <section class="stage">
+    <div id="view" class="view"></div>
+    <div class="bar topbar">
+      <div class="seg" id="modeSeg"><button data-m="model" class="on" data-i="mModel"></button><button data-m="photo" data-i="mPhoto"></button></div>
+      <div class="seg" id="styleSeg"><button data-s="0" class="on" data-i="sReal"></button><button data-s="1" data-i="sClay"></button><button data-s="2" data-i="sBlue"></button><button data-s="3" data-i="sInk"></button></div>
+      <div class="seg" id="camSeg"><button data-c="bird" data-i="cBird"></button><button data-c="eye" data-i="cEye"></button><button data-c="top" data-i="cTop"></button></div>
+    </div>
+    <div class="prog" id="prog"><i></i></div>
+    <div class="bar sunbar"><label class="sl"><span data-i="month"></span><input type="range" id="month" min="1" max="12" step="1"><output id="monthO"></output></label><label class="sl grow"><span data-i="hour"></span><input type="range" id="hour" min="5" max="20" step="0.25"><output id="hourO"></output></label><button id="sweep" data-i="sweep"></button><output id="sunO" class="mut"></output></div>
+    <dl class="stats" id="stats"></dl>
+  </section>
+  <aside class="side">
+    <nav class="tabs" id="tabs"><button data-t="mass" class="on" data-i="tMass"></button><button data-t="site" data-i="tSite"></button><button data-t="ai" data-i="tAi"></button><button data-t="out" data-i="tOut"></button></nav>
+    <div class="pane" data-p="mass">
+      <div class="row adds"><button data-add="box" data-i="addBox"></button><button data-add="ell" data-i="addEll"></button><button data-add="round" data-i="addRound"></button></div>
+      <ul id="list" class="list"></ul>
+      <div id="insp" class="insp"></div>
+      <h2 data-i="presetT"></h2><div id="presets" class="chips"></div>
+    </div>
+    <div class="pane" data-p="site" hidden>
+      <h2 data-i="siteT"></h2><div id="siteF" class="fields"></div>
+      <label class="ck"><input type="checkbox" id="ctx" checked><span data-i="ctx"></span></label>
+      <h2 data-i="photoT"></h2><p class="mut" data-i="photoB"></p>
+      <div class="row"><label class="btn pri"><span data-i="photoBtn"></span><input type="file" id="photoIn" accept="image/*" hidden></label><button id="demoPhoto" data-i="photoDemo"></button></div>
+      <div id="matchF" class="fields"></div>
+      <h2 data-i="maskT"></h2><p class="mut" data-i="maskB"></p>
+      <div class="row"><div class="seg" id="maskSeg"><button data-k="off" class="on" data-i="maskOff"></button><button data-k="on" data-i="maskOn"></button><button data-k="erase" data-i="maskErase"></button></div><button id="maskClear" data-i="maskClear"></button></div>
+      <label class="sl"><span data-i="maskSize"></span><input type="range" id="maskSize" min="6" max="70" value="24"></label>
+    </div>
+    <div class="pane" data-p="ai" hidden>
+      <h2 data-i="aiT"></h2><p class="mut" data-i="aiB"></p>
+      <textarea id="aiIn" rows="3" data-ph="aiPh"></textarea><div id="aiChips" class="chips"></div>
+      <button id="aiBtn" class="pri" data-i="aiBtn"></button><p id="aiStat" class="stat" aria-live="polite"></p><div id="plan" class="plan" hidden></div>
+      <h2 data-i="critT"></h2><p class="mut" data-i="critB"></p><button id="critBtn" data-i="critBtn"></button><div id="crit" class="plan" hidden></div>
+    </div>
+    <div class="pane" data-p="out" hidden>
+      <h2 data-i="rT"></h2><p class="mut" data-i="rB"></p>
+      <div class="fields"><label><span data-i="rSize"></span><select id="rSize"><option value="1920x1080">1920 × 1080</option><option value="3840x2160">3840 × 2160</option><option value="1080x1350">1080 × 1350</option><option value="2000x2000">2000 × 2000</option></select></label><label><span data-i="rQ"></span><select id="rQ"><option value="32">32</option><option value="96" selected>96</option><option value="200">200</option></select></label></div>
+      <button id="renderBtn" class="pri" data-i="rBtn"></button>
+      <h2 data-i="gT"></h2><p class="mut" data-i="gB"></p>
+      <textarea id="imgIn" rows="2" data-ph="gPh"></textarea><button id="imgBtn" data-i="gBtn"></button><p id="imgStat" class="stat" aria-live="polite"></p>
+      <h2 data-i="fT"></h2><div class="row"><button id="glbBtn">GLB</button><button id="jsonBtn" data-i="fSave"></button><label class="btn"><span data-i="fOpen"></span><input type="file" id="jsonIn" accept=".json,application/json" hidden></label></div>
+    </div>
+  </aside>
+</main>
+<aside id="ad-slot" hidden></aside>
+<footer><span data-i="foot"></span><a href="https://github.com/djai32521/Arch_Build_Engine" target="_blank" rel="noopener">GitHub</a></footer>
+<dialog id="resDlg" class="res"><div class="cmp"><img id="resB" alt=""><img id="resA" alt=""></div><input type="range" id="resS" min="0" max="100" value="100"><div class="row end"><a id="resD" class="btn pri" download="arch_render.png" data-i="dl"></a><button id="resX" data-i="close"></button></div></dialog>
+<dialog id="keyDlg"><form method="dialog">
+  <h2 data-i="keyT"></h2><p class="mut" data-i="keyB"></p>
+  <label>API Key<input id="keyIn" type="password" placeholder="AIza..." autocomplete="off"></label>
+  <label><span data-i="model"></span><select id="modelSel"><option value="gemini-4-neon" data-i="mNeon"></option><option value="gemini-4-carbon" data-i="mCarbon"></option><option value="gemini-helium" data-i="mHelium"></option><option value="custom" data-i="mCustom"></option></select></label>
+  <input id="modelCustom" placeholder="model id" hidden>
+  <div class="row end"><button value="cancel" data-i="cancel"></button><button id="keySave" value="ok" class="pri" data-i="save"></button></div>
+</form></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
